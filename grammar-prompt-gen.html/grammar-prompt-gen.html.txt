@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <title>語法點示意圖 Prompt 生成器</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    label { display: block; font-weight: 600; margin-top: 1rem; }
+    input, textarea, select { width: 100%; padding: 0.6rem; margin-top: 0.3rem; border: 1px solid #cbd5e1; border-radius: 8px; }
+    button { margin-top: 1rem; padding: 0.7rem 1.2rem; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h2>語法點示意圖 Prompt 生成器</h2>
+  <label>語法點（當代 2 第 1–5 課）<input id="gp" value="一邊……一邊……" /></label>
+  <label>例句<input id="ex" value="他一邊吃飯，一邊看電視。" /></label>
+  <label>偏好呈現方式
+    <select id="mode">
+      <option value="image">靜態圖片（適合同時進行／空間對比）</option>
+      <option value="video">短影片／分鏡（適合狀態變化／動作先後）</option>
+    </select>
+  </label>
+  <button onclick="gen()">產生 AI 判斷與 Prompt 指令</button>
+  <pre id="out"></pre>
+  <script>
+    function gen() {
+      const gp = document.getElementById('gp').value.trim();
+      const ex = document.getElementById('ex').value.trim();
+      const mode = document.getElementById('mode').value;
+      const hint = mode === 'image'
+        ? 'Use a single clean 16:9 editorial illustration with subtle arrows linking two simultaneous actions, no text.'
+        : 'Use a 3-stage smooth transition or 6-second camera progression showing before -> changing -> after state, no text.';
+      document.getElementById('out').textContent =
+`[判斷請求] 語法點「${gp}」、例句「${ex}」是否適合用 ${mode === 'image' ? '圖片' : '影片'} 呈現？請給出理由。\n[生圖/生影 Prompt] ${hint} Context: "${ex}".`;
+    }
+    gen();
+  </script>
+</body>
+</html>
